@@ -1092,6 +1092,146 @@ button {
   background: var(--bg-surface-subtle);
 }
 
+/* Workout Player 2-Column Active Grid (Illustration + Countdown) */
+.player-active-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(12px, 2dvh, 22px) clamp(16px, 4vw, 40px) clamp(16px, 2.5dvh, 28px);
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.player-active-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 36px);
+  width: 100%;
+}
+
+.player-visual-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: clamp(14px, 2.2dvh, 22px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.player-visual-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.player-visual-stage {
+  background: var(--bg-surface-subtle);
+  border-radius: var(--radius-lg);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(190px, 34dvh, 280px);
+}
+
+.player-visual-tip {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+}
+
+.player-timer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 2dvh, 18px);
+}
+
+.exercise-illus-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.exercise-illus-lg {
+  max-width: 340px;
+  max-height: clamp(170px, 32dvh, 260px);
+}
+
+.exercise-illus-md {
+  max-width: 112px;
+  max-height: 80px;
+}
+
+.exercise-illus-sm {
+  width: 68px;
+  height: 48px;
+}
+
+.exercise-thumb {
+  width: 72px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 2px;
+}
+
+@media (max-width: 860px) {
+  .player-active-stage {
+    justify-content: flex-start;
+  }
+
+  .player-active-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .player-visual-card {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .player-visual-stage {
+    min-height: 144px;
+    padding: 6px;
+  }
+
+  .exercise-illus-lg {
+    max-height: 146px;
+  }
+
+  .player-visual-tip {
+    font-size: 0.8rem;
+    padding: 8px 10px;
+  }
+
+  .player-timer-col .timer-ring-wrap {
+    width: min(210px, 56vw);
+    height: min(210px, 56vw);
+  }
+
+  .player-timer-col .timer-digits {
+    font-size: clamp(3rem, 11vw, 4.2rem);
+  }
+}
+
 /* Statistics Chart */
 .chart-container {
   width: 100%;

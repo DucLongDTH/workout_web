@@ -9,6 +9,7 @@ import {
   Sparkles,
   Trash2,
 } from 'lucide-react';
+import { ExerciseIllustration } from '../../components/ExerciseIllustration';
 import { useApp } from '../../context/AppContext';
 import { PRESET_EXERCISES } from '../../data/presetExercises';
 import { EXERCISE_CATEGORIES, type Exercise, type ExerciseCategory } from '../../types/workout';
@@ -172,14 +173,9 @@ export const ExercisesPage: React.FC = () => {
             const totalDuration = calculateExerciseDuration(ex);
             return (
               <article key={ex.id} className="card card-interactive exercise-card">
-                <div className="exercise-card-top">
-                  <div>
-                    <span className="badge badge-neutral" style={{ marginBottom: 8 }}>
-                      {ex.category}
-                    </span>
-                    <h3 className="exercise-card-name">{ex.name}</h3>
-                  </div>
-                  <div style={{ display: 'flex', gap: 2 }}>
+                <div className="exercise-card-top" style={{ alignItems: 'center' }}>
+                  <span className="badge badge-neutral">{ex.category}</span>
+                  <div style={{ display: 'flex', gap: 2, flexShrink: 0 }}>
                     <button
                       type="button"
                       className="btn btn-ghost btn-icon"
@@ -208,6 +204,20 @@ export const ExercisesPage: React.FC = () => {
                       <Trash2 size={15} />
                     </button>
                   </div>
+                </div>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <div className="exercise-thumb">
+                    <ExerciseIllustration
+                      name={ex.name}
+                      category={ex.category}
+                      illustrationId={ex.illustrationId}
+                      size="sm"
+                    />
+                  </div>
+                  <h3 className="exercise-card-name" style={{ flex: 1, minWidth: 0 }}>
+                    {ex.name}
+                  </h3>
                 </div>
 
                 <div className="exercise-metrics">

@@ -15,9 +15,11 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
+import { ExerciseIllustration } from '../../components/ExerciseIllustration';
 import { useApp } from '../../context/AppContext';
 import { audioEngine } from '../../services/audioEngine';
 import type { WorkoutSession, WorkoutStep } from '../../types/workout';
+import { EXERCISE_RIGS, resolveExerciseIllustration } from '../../utils/exerciseIllustrations';
 import {
   buildWorkoutTimeline,
   calculateSessionSummary,
@@ -42,6 +44,7 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({ session, onClose }
   const [restBetweenExercises, setRestBetweenExercises] = useState(session.restBetweenExercises);
   const [stepIndex, setStepIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [animSpeed, setAnimSpeed] = useState<1 | 0.65>(1);
 
   const [stepDurationMs, setStepDurationMs] = useState(1000);
   const [remainingMs, setRemainingMs] = useState(1000);
@@ -504,16 +507,24 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({ session, onClose }
                     background: 'var(--bg-surface-subtle)',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
                     <span className="badge badge-work">{idx + 1}</span>
-                    <div>
+                    <div className="exercise-thumb">
+                      <ExerciseIllustration
+                        name={item.name}
+                        category={item.category}
+                        illustrationId={item.illustrationId}
+                        size="sm"
+                      />
+                    </div>
+                    <div style={{ minWidth: 0 }}>
                       <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>{item.name}</div>
                       <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
                         {item.sets} set × {item.reps} rep
                       </div>
                     </div>
                   </div>
-                  <div style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: '0.84rem' }}>
+                  <div style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: '0.84rem', flexShrink: 0 }}>
                     <div style={{ color: 'var(--accent-primary)', fontWeight: 700 }}>{item.workDuration}s tập</div>
                     <div style={{ color: 'var(--accent-rest-set)', fontSize: '0.78rem' }}>
                       {item.restBetweenSets}s nghỉ set
@@ -539,136 +550,223 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({ session, onClose }
         </div>
       )}
 
-      {/* STAGE 2: ACTIVE COUNTDOWN */}
-      {stage === 'running' && currentStep && (
-        <div className="player-stage">
-          <div className="phase-banner" id="player-phase-banner">
-            <span>{phaseLabel}</span>
-            {isPaused && <span>• TẠM DỪNG</span>}
-          </div>
+      {/* STAGE 2: ACTIVE COUNTDOWN (2-Column Illustration + Timer) */}
+      {stage === 'running' && currentStep && (() => {
+        const isPreviewNext =
+          currentStep.phase === 'REST_EXERCISE' && Boolean(currentStep.nextExerciseName);
+        const visualName = isPreviewNext
+          ? currentStep.nextExerciseName!
+          : currentStep.exerciseName;
+        const visualCategory = isPreviewNext ? currentStep.nextCategory : currentStep.category;
+        const visualIllustrationId = isPreviewNext
+          ? currentStep.nextIllustrationId
+          : currentStep.illustrationId;
+        const visualNotes = isPreviewNext ? currentStep.nextNotes : currentStep.notes;
+        const resolvedRig =
+          EXERCISE_RIGS[
+            resolveExerciseIllustration({
+              name: visualName,
+              category: visualCategory,
+              illustrationId: visualIllustrationId,
+            })
+          ];
+        const visualTip = visualNotes || resolvedRig.defaultTip;
+        const visualBadge = isPreviewNext
+          ? 'Xem trước bài tiếp theo'
+          : currentStep.phase === 'GET_READY'
+            ? 'Chuẩn bị tư thế'
+            : currentStep.phase === 'REST_SET'
+              ? `Chuẩn bị Set ${currentStep.nextSetNumber}`
+              : 'Minh họa động tác';
 
-          <h1 className="player-exercise-name" id="player-exercise-name">
-            {currentStep.phase === 'REST_EXERCISE'
-              ? `Nghỉ chuyển bài`
-              : currentStep.exerciseName}
-          </h1>
-
-          <div className="player-set-rep">
-            {currentStep.phase === 'GET_READY' ? (
-              <span>Vào vị trí — Bắt đầu sau vài giây</span>
-            ) : currentStep.phase === 'WORK' ? (
-              <>
-                <span className="badge badge-work" style={{ fontSize: '0.94rem', padding: '6px 14px' }}>
-                  Set {currentStep.setNumber} / {currentStep.totalSets}
-                </span>
-                {currentStep.reps > 0 && (
-                  <span className="badge badge-neutral" style={{ fontSize: '0.94rem', padding: '6px 14px' }}>
-                    Mục tiêu: {currentStep.reps} reps
+        return (
+          <div className="player-active-stage">
+            <div className="player-active-grid">
+              {/* Left Column: Animated Exercise Illustration + Technique Tip */}
+              <section className="player-visual-card" aria-label="Hình ảnh minh họa động tác">
+                <div className="player-visual-header">
+                  <span className="badge badge-neutral" id="player-visual-badge">
+                    {visualBadge}
                   </span>
-                )}
-              </>
-            ) : currentStep.phase === 'REST_SET' ? (
-              <span>
-                Hít thở sâu — Sắp vào Set {currentStep.nextSetNumber} / {currentStep.totalSets}
-              </span>
-            ) : (
-              <span>
-                Hoàn thành {currentStep.exerciseName} — Chuẩn bị chuyển bài tiếp theo
-              </span>
-            )}
-          </div>
+                  <button
+                    id="player-speed-btn"
+                    type="button"
+                    className="btn btn-subtle btn-sm"
+                    onClick={() => setAnimSpeed((s) => (s === 1 ? 0.65 : 1))}
+                    title="Đổi tốc độ hình minh họa"
+                  >
+                    Tốc độ: {animSpeed === 1 ? '1x' : '0.65x'}
+                  </button>
+                </div>
 
-          {/* Big Countdown Ring */}
-          <div className="timer-ring-wrap">
-            <svg className="timer-ring-svg" viewBox="0 0 300 300" aria-hidden="true">
-              <circle className="timer-ring-bg" cx="150" cy="150" r={RING_RADIUS} />
-              <circle
-                className="timer-ring-progress"
-                cx="150"
-                cy="150"
-                r={RING_RADIUS}
-                strokeDasharray={RING_CIRCUMFERENCE}
-                strokeDashoffset={ringOffset}
-              />
-            </svg>
-            <div className="timer-digits-overlay">
-              <div
-                id="player-countdown-digits"
-                className={`timer-digits ${displaySeconds <= 3 && !isPaused ? 'countdown-urgent' : ''}`}
-              >
-                {displaySeconds >= 60 ? formatClock(displaySeconds) : displaySeconds}
-              </div>
-              <div className="timer-sub-label">
-                {displaySeconds >= 60 ? 'phút : giây' : 'giây còn lại'}
-              </div>
+                <div className="player-visual-stage">
+                  <ExerciseIllustration
+                    name={visualName}
+                    category={visualCategory}
+                    illustrationId={visualIllustrationId}
+                    animated
+                    paused={isPaused}
+                    speed={animSpeed}
+                    size="lg"
+                  />
+                </div>
+
+                <div>
+                  <div
+                    id="player-visual-title"
+                    style={{
+                      fontWeight: 700,
+                      fontSize: '0.94rem',
+                      marginBottom: 6,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 8,
+                    }}
+                  >
+                    <span>{visualName}</span>
+                    {visualCategory && (
+                      <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+                        {visualCategory}
+                      </span>
+                    )}
+                  </div>
+                  <p className="player-visual-tip">{visualTip}</p>
+                </div>
+              </section>
+
+              {/* Right Column: Phase, Big Countdown Ring & Tactile Controls */}
+              <section className="player-timer-col">
+                <div className="phase-banner" id="player-phase-banner">
+                  <span>{phaseLabel}</span>
+                  {isPaused && <span>• TẠM DỪNG</span>}
+                </div>
+
+                <h1 className="player-exercise-name" id="player-exercise-name">
+                  {currentStep.phase === 'REST_EXERCISE'
+                    ? 'Nghỉ chuyển bài'
+                    : currentStep.exerciseName}
+                </h1>
+
+                <div className="player-set-rep">
+                  {currentStep.phase === 'GET_READY' ? (
+                    <span>Vào vị trí — Bắt đầu sau vài giây</span>
+                  ) : currentStep.phase === 'WORK' ? (
+                    <>
+                      <span className="badge badge-work" style={{ fontSize: '0.94rem', padding: '6px 14px' }}>
+                        Set {currentStep.setNumber} / {currentStep.totalSets}
+                      </span>
+                      {currentStep.reps > 0 && (
+                        <span className="badge badge-neutral" style={{ fontSize: '0.94rem', padding: '6px 14px' }}>
+                          Mục tiêu: {currentStep.reps} reps
+                        </span>
+                      )}
+                    </>
+                  ) : currentStep.phase === 'REST_SET' ? (
+                    <span>
+                      Hít thở sâu — Sắp vào Set {currentStep.nextSetNumber} / {currentStep.totalSets}
+                    </span>
+                  ) : (
+                    <span>
+                      Xong {currentStep.exerciseName} — Sắp tới: <strong>{currentStep.nextExerciseName}</strong>
+                    </span>
+                  )}
+                </div>
+
+                {/* Big Countdown Ring */}
+                <div className="timer-ring-wrap">
+                  <svg className="timer-ring-svg" viewBox="0 0 300 300" aria-hidden="true">
+                    <circle className="timer-ring-bg" cx="150" cy="150" r={RING_RADIUS} />
+                    <circle
+                      className="timer-ring-progress"
+                      cx="150"
+                      cy="150"
+                      r={RING_RADIUS}
+                      strokeDasharray={RING_CIRCUMFERENCE}
+                      strokeDashoffset={ringOffset}
+                    />
+                  </svg>
+                  <div className="timer-digits-overlay">
+                    <div
+                      id="player-countdown-digits"
+                      className={`timer-digits ${displaySeconds <= 3 && !isPaused ? 'countdown-urgent' : ''}`}
+                    >
+                      {displaySeconds >= 60 ? formatClock(displaySeconds) : displaySeconds}
+                    </div>
+                    <div className="timer-sub-label">
+                      {displaySeconds >= 60 ? 'phút : giây' : 'giây còn lại'}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Next Up Preview */}
+                <div className="next-up-card">
+                  <div>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
+                      Tiếp theo
+                    </div>
+                    <div style={{ fontWeight: 700, fontSize: '0.95rem', marginTop: 2 }}>
+                      {currentStep.nextExerciseName
+                        ? `${currentStep.nextExerciseName} — Set ${currentStep.nextSetNumber}`
+                        : 'Hoàn thành buổi tập!'}
+                    </div>
+                  </div>
+                  <div style={{ textAlign: 'right', fontSize: '0.82rem', color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)' }}>
+                    <div>Đã tập: {formatClock(actualElapsedSeconds)}</div>
+                    <div>
+                      Set: {completedSets}/{summary.totalSets}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Tactile Controls */}
+                <div className="player-controls">
+                  <button
+                    type="button"
+                    className="player-ctrl-btn"
+                    onClick={handleSkipPrev}
+                    disabled={stepIndex === 0}
+                    title="Bước trước (←)"
+                  >
+                    <SkipBack size={19} />
+                  </button>
+
+                  <button
+                    id="player-pause-btn"
+                    type="button"
+                    className="player-main-btn"
+                    onClick={handleTogglePause}
+                  >
+                    {isPaused ? <Play size={22} fill="currentColor" /> : <Pause size={22} fill="currentColor" />}
+                    <span>{isPaused ? 'Tiếp tục' : 'Tạm dừng'}</span>
+                  </button>
+
+                  <button
+                    id="player-skip-btn"
+                    type="button"
+                    className="player-ctrl-btn"
+                    onClick={handleSkipNext}
+                    title="Bỏ qua bước này (→)"
+                  >
+                    <SkipForward size={19} />
+                  </button>
+
+                  {(currentStep.phase === 'REST_SET' || currentStep.phase === 'REST_EXERCISE') && (
+                    <button
+                      type="button"
+                      className="player-ctrl-btn"
+                      onClick={handleExtend10s}
+                    >
+                      <Plus size={16} />
+                      <span>10s</span>
+                    </button>
+                  )}
+                </div>
+              </section>
             </div>
           </div>
-
-          {/* Next Up Preview */}
-          <div className="next-up-card">
-            <div>
-              <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
-                Tiếp theo
-              </div>
-              <div style={{ fontWeight: 700, fontSize: '0.98rem', marginTop: 2 }}>
-                {currentStep.nextExerciseName
-                  ? `${currentStep.nextExerciseName} — Set ${currentStep.nextSetNumber}`
-                  : 'Hoàn thành buổi tập!'}
-              </div>
-            </div>
-            <div style={{ textAlign: 'right', fontSize: '0.82rem', color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)' }}>
-              <div>Đã tập: {formatClock(actualElapsedSeconds)}</div>
-              <div>
-                Set: {completedSets}/{summary.totalSets}
-              </div>
-            </div>
-          </div>
-
-          {/* Tactile Controls */}
-          <div className="player-controls">
-            <button
-              type="button"
-              className="player-ctrl-btn"
-              onClick={handleSkipPrev}
-              disabled={stepIndex === 0}
-              title="Bước trước (←)"
-            >
-              <SkipBack size={19} />
-            </button>
-
-            <button
-              id="player-pause-btn"
-              type="button"
-              className="player-main-btn"
-              onClick={handleTogglePause}
-            >
-              {isPaused ? <Play size={22} fill="currentColor" /> : <Pause size={22} fill="currentColor" />}
-              <span>{isPaused ? 'Tiếp tục' : 'Tạm dừng'}</span>
-            </button>
-
-            <button
-              id="player-skip-btn"
-              type="button"
-              className="player-ctrl-btn"
-              onClick={handleSkipNext}
-              title="Bỏ qua bước này (→)"
-            >
-              <SkipForward size={19} />
-            </button>
-
-            {(currentStep.phase === 'REST_SET' || currentStep.phase === 'REST_EXERCISE') && (
-              <button
-                type="button"
-                className="player-ctrl-btn"
-                onClick={handleExtend10s}
-              >
-                <Plus size={16} />
-                <span>10s</span>
-              </button>
-            )}
-          </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* STAGE 3: COMPLETED CELEBRATION */}
       {stage === 'completed' && (

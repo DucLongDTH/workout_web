@@ -225,6 +225,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           reps: preset.reps,
           category: preset.category,
           notes: preset.notes,
+          illustrationId: preset.illustrationId,
           createdAt: now - idx,
           updatedAt: now - idx,
         });

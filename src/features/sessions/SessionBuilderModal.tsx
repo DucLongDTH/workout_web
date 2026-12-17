@@ -69,6 +69,8 @@ export const SessionBuilderModal: React.FC<SessionBuilderModalProps> = ({
         sets: ex.sets,
         reps: ex.reps,
         category: ex.category,
+        notes: ex.notes,
+        illustrationId: ex.illustrationId,
       },
     ]);
   };

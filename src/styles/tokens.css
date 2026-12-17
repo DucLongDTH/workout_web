@@ -43,6 +43,12 @@
   --accent-danger: hsl(356 72% 48%);
   --accent-danger-soft: hsl(356 78% 95%);
 
+  /* Exercise Illustration Tokens */
+  --illus-limb-near: hsl(220 22% 19%);
+  --illus-limb-far: hsl(220 12% 54%);
+  --illus-mat: hsl(40 14% 85%);
+  --illus-shadow: hsla(220 22% 14% / 0.14);
+
   /* Elevation Shadows */
   --shadow-xs: 0 1px 2px hsla(220 25% 15% / 0.05);
   --shadow-sm: 0 2px 8px hsla(220 25% 15% / 0.06), 0 1px 2px hsla(220 25% 15% / 0.04);
@@ -99,6 +105,12 @@
 
   --accent-danger: hsl(356 78% 60%);
   --accent-danger-soft: hsla(356 78% 60% / 0.16);
+
+  /* Exercise Illustration Tokens (Dark) */
+  --illus-limb-near: hsl(40 18% 92%);
+  --illus-limb-far: hsl(215 12% 52%);
+  --illus-mat: hsl(216 12% 24%);
+  --illus-shadow: hsla(0 0% 0% / 0.36);
 
   --shadow-xs: 0 1px 2px hsla(0 0% 0% / 0.28);
   --shadow-sm: 0 4px 12px hsla(0 0% 0% / 0.32);

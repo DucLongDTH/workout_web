@@ -17,6 +17,26 @@ export const EXERCISE_CATEGORIES: ExerciseCategory[] = [
   'Cardio',
 ];
 
+export type ExerciseIllustrationId =
+  | 'jumping_jacks'
+  | 'oblique_crunch'
+  | 'squat_cross_kick'
+  | 'high_knees'
+  | 'jumping_squat'
+  | 'knee_pushup'
+  | 'mountain_climbers'
+  | 'seated_knee_tucks'
+  | 'forearm_plank'
+  | 'reverse_crunch'
+  | 'lying_leg_raises'
+  | 'pushup'
+  | 'squat'
+  | 'lunges'
+  | 'generic_cardio'
+  | 'generic_core'
+  | 'generic_upper'
+  | 'generic_lower';
+
 export interface Exercise {
   id: string;
   name: string;
@@ -26,6 +46,7 @@ export interface Exercise {
   reps: number;
   category: ExerciseCategory;
   notes?: string;
+  illustrationId?: ExerciseIllustrationId;
   createdAt: number;
   updatedAt: number;
 }
@@ -39,6 +60,8 @@ export interface SessionExerciseItem {
   sets: number;
   reps: number;
   category: ExerciseCategory;
+  notes?: string;
+  illustrationId?: ExerciseIllustrationId;
 }
 
 export interface WorkoutRoutine {
@@ -79,10 +102,16 @@ export interface WorkoutStep {
   exerciseIndex: number; // 0-based index trong items
   totalExercises: number;
   exerciseName: string;
+  category?: ExerciseCategory;
+  notes?: string;
+  illustrationId?: ExerciseIllustrationId;
   setNumber: number; // 1-based set
   totalSets: number;
   reps: number;
   nextExerciseName?: string;
+  nextCategory?: ExerciseCategory;
+  nextNotes?: string;
+  nextIllustrationId?: ExerciseIllustrationId;
   nextSetNumber?: number;
 }
 

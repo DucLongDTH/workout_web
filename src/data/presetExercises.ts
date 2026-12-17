@@ -1,4 +1,8 @@
-import type { ExerciseCategory, SessionExerciseItem } from '../types/workout';
+import type {
+  ExerciseCategory,
+  ExerciseIllustrationId,
+  SessionExerciseItem,
+} from '../types/workout';
 
 export interface PresetExerciseInput {
   name: string;
@@ -8,6 +12,7 @@ export interface PresetExerciseInput {
   reps: number;
   category: ExerciseCategory;
   notes: string;
+  illustrationId: ExerciseIllustrationId;
 }
 
 export interface PresetRoutineTemplate {
@@ -28,6 +33,7 @@ export const PRESET_EXERCISES: PresetExerciseInput[] = [
     sets: 5,
     reps: 35,
     category: 'Cardio',
+    illustrationId: 'jumping_jacks',
     notes: 'Bật nhảy mở rộng tay chân liên tục, tiếp đất nhẹ bằng mũi chân để giảm chấn động khớp gối.',
   },
   {
@@ -37,6 +43,7 @@ export const PRESET_EXERCISES: PresetExerciseInput[] = [
     sets: 5,
     reps: 24,
     category: 'Bụng',
+    illustrationId: 'oblique_crunch',
     notes: 'Đặt hai tay sau đầu, nâng cao gối sang ngang chạm khuỷu tay cùng bên, siết chặt cơ liên sườn.',
   },
   {
@@ -46,6 +53,7 @@ export const PRESET_EXERCISES: PresetExerciseInput[] = [
     sets: 5,
     reps: 20,
     category: 'Chân',
+    illustrationId: 'squat_cross_kick',
     notes: 'Hạ Squat giữ lưng thẳng, đứng lên co gối đá chéo hướng khuỷu tay đối diện luân phiên hai bên.',
   },
   {
@@ -55,6 +63,7 @@ export const PRESET_EXERCISES: PresetExerciseInput[] = [
     sets: 5,
     reps: 40,
     category: 'Cardio',
+    illustrationId: 'high_knees',
     notes: 'Chạy tại chỗ nâng gối cao ngang hông, kết hợp đánh tay nhanh nhịp nhàng đốt mỡ toàn thân.',
   },
   {
@@ -64,6 +73,7 @@ export const PRESET_EXERCISES: PresetExerciseInput[] = [
     sets: 5,
     reps: 18,
     category: 'Chân',
+    illustrationId: 'jumping_squat',
     notes: 'Hạ Squat sâu rồi bật nhảy thẳng lên, tiếp đất êm bằng mũi chân và hạ ngay vào nhịp Squat kế tiếp.',
   },
 
@@ -75,6 +85,7 @@ export const PRESET_EXERCISES: PresetExerciseInput[] = [
     sets: 3,
     reps: 10,
     category: 'Ngực',
+    illustrationId: 'knee_pushup',
     notes: '8–12 cái/lượt. Quỳ gối trên thảm, giữ lưng thẳng từ đầu tới gối, hạ ngực có kiểm soát.',
   },
 
@@ -86,6 +97,7 @@ export const PRESET_EXERCISES: PresetExerciseInput[] = [
     sets: 3,
     reps: 25,
     category: 'Cardio',
+    illustrationId: 'mountain_climbers',
     notes: 'Chống tay tư thế plank cao, kéo đầu gối luân phiên hướng về ngực, giữ vai ổn định và siết bụng dưới.',
   },
   {
@@ -95,6 +107,7 @@ export const PRESET_EXERCISES: PresetExerciseInput[] = [
     sets: 3,
     reps: 15,
     category: 'Bụng',
+    illustrationId: 'seated_knee_tucks',
     notes: 'Ngồi tựa nhẹ hai tay ra sau sàn, duỗi thẳng chân không chạm đất rồi co gối kéo về ngực siết bụng dưới.',
   },
   {
@@ -104,6 +117,7 @@ export const PRESET_EXERCISES: PresetExerciseInput[] = [
     sets: 3,
     reps: 1,
     category: 'Bụng',
+    illustrationId: 'forearm_plank',
     notes: 'Chống khuỷu tay vuông góc vai, giữ thân người thẳng tắp từ vai đến gót chân, không võng lưng.',
   },
   {
@@ -113,6 +127,7 @@ export const PRESET_EXERCISES: PresetExerciseInput[] = [
     sets: 3,
     reps: 15,
     category: 'Bụng',
+    illustrationId: 'reverse_crunch',
     notes: 'Nằm ngửa tay đặt dọc thân, cuộn gối và nhấc hông lên cao rồi hạ chân chậm có kiểm soát.',
   },
   {
@@ -122,6 +137,7 @@ export const PRESET_EXERCISES: PresetExerciseInput[] = [
     sets: 3,
     reps: 15,
     category: 'Bụng',
+    illustrationId: 'lying_leg_raises',
     notes: 'Nằm ngửa giữ hai chân thẳng khép sát, nâng vuông góc 90 độ rồi hạ xuống gần sát sàn không chạm đất.',
   },
 
@@ -133,6 +149,7 @@ export const PRESET_EXERCISES: PresetExerciseInput[] = [
     sets: 3,
     reps: 15,
     category: 'Ngực',
+    illustrationId: 'pushup',
     notes: 'Giữ thân người thẳng từ đầu đến gót chân, hạ ngực gần chạm sàn rồi đẩy mạnh lên.',
   },
   {
@@ -142,6 +159,7 @@ export const PRESET_EXERCISES: PresetExerciseInput[] = [
     sets: 3,
     reps: 20,
     category: 'Chân',
+    illustrationId: 'squat',
     notes: 'Mở mũi chân nhẹ ra ngoài, đẩy hông ra sau và giữ lưng thẳng suốt động tác.',
   },
   {
@@ -151,6 +169,7 @@ export const PRESET_EXERCISES: PresetExerciseInput[] = [
     sets: 3,
     reps: 16,
     category: 'Chân',
+    illustrationId: 'lunges',
     notes: 'Bước dài luân phiên hai chân, giữ gối tạo góc 90 độ và lưng thẳng.',
   },
 ];
@@ -171,6 +190,8 @@ export const PRESET_ROUTINES: PresetRoutineTemplate[] = [
         sets: 3,
         reps: 15,
         category: 'Cardio',
+        illustrationId: 'jumping_jacks',
+        notes: '12–15 cái/lượt. Bật nhảy mở rộng tay chân nhịp nhàng, tiếp đất nhẹ bằng mũi chân.',
       },
       {
         exerciseId: 'preset_knee_pushup',
@@ -180,6 +201,8 @@ export const PRESET_ROUTINES: PresetRoutineTemplate[] = [
         sets: 3,
         reps: 10,
         category: 'Ngực',
+        illustrationId: 'knee_pushup',
+        notes: '8–12 cái/lượt. Quỳ gối trên thảm, giữ thẳng lưng từ đầu đến gối, hạ ngực có kiểm soát.',
       },
       {
         exerciseId: 'preset_plank_beginner',
@@ -189,6 +212,8 @@ export const PRESET_ROUTINES: PresetRoutineTemplate[] = [
         sets: 3,
         reps: 1,
         category: 'Bụng',
+        illustrationId: 'forearm_plank',
+        notes: 'Giữ thân người thẳng 20–40 giây, siết chặt cơ bụng và không để võng lưng dưới.',
       },
       {
         exerciseId: 'preset_mountain_climber_beginner',
@@ -198,6 +223,8 @@ export const PRESET_ROUTINES: PresetRoutineTemplate[] = [
         sets: 3,
         reps: 25,
         category: 'Cardio',
+        illustrationId: 'mountain_climbers',
+        notes: '20–30 cái/lượt. Chống tay plank cao, kéo gối luân phiên nhịp đều về ngực.',
       },
     ],
   },
@@ -216,6 +243,8 @@ export const PRESET_ROUTINES: PresetRoutineTemplate[] = [
         sets: 5,
         reps: 35,
         category: 'Cardio',
+        illustrationId: 'jumping_jacks',
+        notes: 'Bật nhảy dang tay chân liên tục, nhịp thở đều, đáp nhẹ bằng mũi chân.',
       },
       {
         exerciseId: 'preset_cardio_oblique',
@@ -225,6 +254,8 @@ export const PRESET_ROUTINES: PresetRoutineTemplate[] = [
         sets: 5,
         reps: 24,
         category: 'Bụng',
+        illustrationId: 'oblique_crunch',
+        notes: 'Hai tay đặt sau đầu, nâng cao gối sang ngang chạm khuỷu tay cùng bên siết liên sườn.',
       },
       {
         exerciseId: 'preset_cardio_squat_kick',
@@ -234,6 +265,8 @@ export const PRESET_ROUTINES: PresetRoutineTemplate[] = [
         sets: 5,
         reps: 20,
         category: 'Chân',
+        illustrationId: 'squat_cross_kick',
+        notes: 'Hạ Squat giữ lưng thẳng, đứng lên co gối đá chéo chạm khuỷu tay đối diện luân phiên.',
       },
       {
         exerciseId: 'preset_cardio_high_knees',
@@ -243,6 +276,8 @@ export const PRESET_ROUTINES: PresetRoutineTemplate[] = [
         sets: 5,
         reps: 40,
         category: 'Cardio',
+        illustrationId: 'high_knees',
+        notes: 'Chạy nâng gối cao ngang hông tại chỗ kết hợp đánh tay nhanh đốt mỡ.',
       },
       {
         exerciseId: 'preset_cardio_jumping_squat',
@@ -252,6 +287,8 @@ export const PRESET_ROUTINES: PresetRoutineTemplate[] = [
         sets: 5,
         reps: 18,
         category: 'Chân',
+        illustrationId: 'jumping_squat',
+        notes: 'Hạ Squat rồi bật nhảy thẳng lên, tiếp đất êm bằng mũi chân và hạ gối giảm lực.',
       },
     ],
   },
@@ -270,6 +307,8 @@ export const PRESET_ROUTINES: PresetRoutineTemplate[] = [
         sets: 1,
         reps: 25,
         category: 'Bụng',
+        illustrationId: 'mountain_climbers',
+        notes: 'Chống tay plank cao, kéo gối nhanh hướng ngực, giữ hông thấp và siết cơ bụng dưới.',
       },
       {
         exerciseId: 'preset_abs_seated_tuck',
@@ -279,6 +318,8 @@ export const PRESET_ROUTINES: PresetRoutineTemplate[] = [
         sets: 1,
         reps: 15,
         category: 'Bụng',
+        illustrationId: 'seated_knee_tucks',
+        notes: 'Ngồi tựa nhẹ hai tay ra sau, duỗi thẳng chân không chạm sàn rồi kéo gối về ngực.',
       },
       {
         exerciseId: 'preset_abs_plank',
@@ -288,6 +329,8 @@ export const PRESET_ROUTINES: PresetRoutineTemplate[] = [
         sets: 1,
         reps: 1,
         category: 'Bụng',
+        illustrationId: 'forearm_plank',
+        notes: 'Chống khuỷu tay vuông góc vai, giữ lưng-hông-chân thẳng một đường.',
       },
       {
         exerciseId: 'preset_abs_reverse_crunch',
@@ -297,6 +340,8 @@ export const PRESET_ROUTINES: PresetRoutineTemplate[] = [
         sets: 1,
         reps: 15,
         category: 'Bụng',
+        illustrationId: 'reverse_crunch',
+        notes: 'Nằm ngửa tay dọc thân, cuộn gối nâng hông lên cao rồi hạ chậm có kiểm soát.',
       },
       {
         exerciseId: 'preset_abs_leg_raise',
@@ -306,6 +351,8 @@ export const PRESET_ROUTINES: PresetRoutineTemplate[] = [
         sets: 1,
         reps: 15,
         category: 'Bụng',
+        illustrationId: 'lying_leg_raises',
+        notes: 'Nằm ngửa duỗi thẳng hai chân khép sát, nâng vuông góc 90 độ rồi hạ gần sát sàn.',
       },
     ],
   },

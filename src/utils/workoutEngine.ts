@@ -121,10 +121,16 @@ export function buildWorkoutTimeline(
       exerciseIndex: 0,
       totalExercises,
       exerciseName: items[0].name,
+      category: items[0].category,
+      notes: items[0].notes,
+      illustrationId: items[0].illustrationId,
       setNumber: 1,
       totalSets: Math.max(1, Math.floor(items[0].sets)),
       reps: Math.max(0, Math.floor(items[0].reps)),
       nextExerciseName: items[0].name,
+      nextCategory: items[0].category,
+      nextNotes: items[0].notes,
+      nextIllustrationId: items[0].illustrationId,
       nextSetNumber: 1,
     });
   }
@@ -147,6 +153,9 @@ export function buildWorkoutTimeline(
         exerciseIndex: exIndex,
         totalExercises,
         exerciseName: item.name,
+        category: item.category,
+        notes: item.notes,
+        illustrationId: item.illustrationId,
         setNumber: s,
         totalSets: sets,
         reps,
@@ -154,6 +163,21 @@ export function buildWorkoutTimeline(
           ? item.name
           : nextExercise
             ? nextExercise.name
+            : undefined,
+        nextCategory: !isLastSetOfExercise
+          ? item.category
+          : nextExercise
+            ? nextExercise.category
+            : undefined,
+        nextNotes: !isLastSetOfExercise
+          ? item.notes
+          : nextExercise
+            ? nextExercise.notes
+            : undefined,
+        nextIllustrationId: !isLastSetOfExercise
+          ? item.illustrationId
+          : nextExercise
+            ? nextExercise.illustrationId
             : undefined,
         nextSetNumber: !isLastSetOfExercise ? s + 1 : nextExercise ? 1 : undefined,
       });
@@ -166,10 +190,16 @@ export function buildWorkoutTimeline(
           exerciseIndex: exIndex,
           totalExercises,
           exerciseName: item.name,
+          category: item.category,
+          notes: item.notes,
+          illustrationId: item.illustrationId,
           setNumber: s,
           totalSets: sets,
           reps,
           nextExerciseName: item.name,
+          nextCategory: item.category,
+          nextNotes: item.notes,
+          nextIllustrationId: item.illustrationId,
           nextSetNumber: s + 1,
         });
       }
@@ -182,10 +212,16 @@ export function buildWorkoutTimeline(
           exerciseIndex: exIndex,
           totalExercises,
           exerciseName: item.name,
+          category: item.category,
+          notes: item.notes,
+          illustrationId: item.illustrationId,
           setNumber: s,
           totalSets: sets,
           reps: Math.max(0, Math.floor(nextExercise.reps)),
           nextExerciseName: nextExercise.name,
+          nextCategory: nextExercise.category,
+          nextNotes: nextExercise.notes,
+          nextIllustrationId: nextExercise.illustrationId,
           nextSetNumber: 1,
         });
       }
