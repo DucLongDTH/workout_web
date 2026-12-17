@@ -1,0 +1,107 @@
+/* FitPulse Design Tokens — Warm Athletic Minimalism (Light & Dark) */
+
+:root {
+  /* Typography */
+  --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Light Mode Palette (HSL curated — warm limestone & graphite) */
+  --bg-canvas: hsl(42 22% 96%);
+  --bg-surface: hsl(0 0% 100%);
+  --bg-surface-subtle: hsl(40 18% 93%);
+  --bg-surface-hover: hsl(40 16% 89%);
+  --bg-elevated: hsl(0 0% 100%);
+  --bg-sidebar: hsl(40 20% 98%);
+  --bg-overlay: hsla(220 20% 12% / 0.56);
+
+  --text-primary: hsl(220 22% 14%);
+  --text-secondary: hsl(220 11% 39%);
+  --text-muted: hsl(220 9% 54%);
+  --text-on-accent: hsl(0 0% 100%);
+
+  --border-subtle: hsl(40 12% 88%);
+  --border-strong: hsl(40 10% 78%);
+
+  /* Semantic Athletic Accents (High contrast, readable from across the room) */
+  --accent-primary: hsl(14 84% 52%);       /* Vermilion Energy — Primary CTA & Work */
+  --accent-primary-hover: hsl(14 84% 45%);
+  --accent-primary-soft: hsl(14 88% 95%);
+  --accent-primary-text: hsl(14 80% 38%);
+
+  --accent-rest-set: hsl(196 80% 40%);     /* Calm Ocean — Rest between sets */
+  --accent-rest-set-soft: hsl(196 76% 94%);
+  --accent-rest-set-text: hsl(196 82% 28%);
+
+  --accent-rest-ex: hsl(36 88% 45%);       /* Warm Amber — Rest between exercises */
+  --accent-rest-ex-soft: hsl(38 92% 93%);
+  --accent-rest-ex-text: hsl(34 86% 30%);
+
+  --accent-success: hsl(154 66% 36%);      /* Emerald — Completed & Streak */
+  --accent-success-soft: hsl(152 60% 93%);
+  --accent-success-text: hsl(154 70% 25%);
+
+  --accent-danger: hsl(356 72% 48%);
+  --accent-danger-soft: hsl(356 78% 95%);
+
+  /* Elevation Shadows */
+  --shadow-xs: 0 1px 2px hsla(220 25% 15% / 0.05);
+  --shadow-sm: 0 2px 8px hsla(220 25% 15% / 0.06), 0 1px 2px hsla(220 25% 15% / 0.04);
+  --shadow-md: 0 10px 28px hsla(220 25% 15% / 0.09), 0 2px 6px hsla(220 25% 15% / 0.04);
+  --shadow-lg: 0 24px 48px hsla(220 25% 15% / 0.16);
+
+  /* Spacing & Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  --sidebar-width: 248px;
+  --bottom-nav-height: 68px;
+  --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-base: 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-theme='dark'] {
+  /* Deep Graphite-Slate (No purple tint, subtle layered surface depth) */
+  --bg-canvas: hsl(216 16% 10%);
+  --bg-surface: hsl(216 14% 14%);
+  --bg-surface-subtle: hsl(216 13% 18%);
+  --bg-surface-hover: hsl(216 13% 22%);
+  --bg-elevated: hsl(216 14% 17%);
+  --bg-sidebar: hsl(216 16% 12%);
+  --bg-overlay: hsla(216 24% 4% / 0.76);
+
+  --text-primary: hsl(40 16% 95%);
+  --text-secondary: hsl(215 12% 72%);
+  --text-muted: hsl(215 10% 54%);
+  --text-on-accent: hsl(0 0% 100%);
+
+  --border-subtle: hsl(216 12% 22%);
+  --border-strong: hsl(216 11% 30%);
+
+  --accent-primary: hsl(15 88% 58%);
+  --accent-primary-hover: hsl(15 90% 64%);
+  --accent-primary-soft: hsla(15 88% 58% / 0.16);
+  --accent-primary-text: hsl(16 92% 74%);
+
+  --accent-rest-set: hsl(196 84% 56%);
+  --accent-rest-set-soft: hsla(196 84% 56% / 0.16);
+  --accent-rest-set-text: hsl(196 88% 74%);
+
+  --accent-rest-ex: hsl(38 92% 56%);
+  --accent-rest-ex-soft: hsla(38 92% 56% / 0.16);
+  --accent-rest-ex-text: hsl(40 94% 74%);
+
+  --accent-success: hsl(154 64% 48%);
+  --accent-success-soft: hsla(154 64% 48% / 0.16);
+  --accent-success-text: hsl(154 70% 70%);
+
+  --accent-danger: hsl(356 78% 60%);
+  --accent-danger-soft: hsla(356 78% 60% / 0.16);
+
+  --shadow-xs: 0 1px 2px hsla(0 0% 0% / 0.28);
+  --shadow-sm: 0 4px 12px hsla(0 0% 0% / 0.32);
+  --shadow-md: 0 12px 32px hsla(0 0% 0% / 0.44);
+  --shadow-lg: 0 24px 56px hsla(0 0% 0% / 0.6);
+}
