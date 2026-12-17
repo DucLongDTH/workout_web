@@ -11,9 +11,11 @@ import {
   Play,
   Plus,
   RotateCcw,
+  Sparkles,
   Trash2,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { PRESET_ROUTINES, type PresetRoutineTemplate } from '../../data/presetExercises';
 import type { WorkoutRoutine, WorkoutSession } from '../../types/workout';
 import {
   calculateSessionSummary,
@@ -120,6 +122,33 @@ export const SessionsPage: React.FC = () => {
     };
     await saveSession(created);
     startPlayer(created);
+  };
+
+  const handleUsePresetRoutine = async (template: PresetRoutineTemplate, startNow: boolean) => {
+    const items = template.items.map((item) => ({ ...item, uid: createId('item') }));
+    const summary = calculateSessionSummary(items, template.restBetweenExercises, 0);
+    const created: WorkoutSession = {
+      id: createId('ses'),
+      name: template.name,
+      dateKey: toLocalDateKey(),
+      status: 'planned',
+      restBetweenExercises: template.restBetweenExercises,
+      estimatedDuration: summary.totalDurationSeconds,
+      actualDuration: 0,
+      totalExercises: summary.totalExercises,
+      totalSets: summary.totalSets,
+      completedSets: 0,
+      totalReps: summary.totalReps,
+      completedReps: 0,
+      items,
+      createdAt: Date.now(),
+    };
+    await saveSession(created);
+    if (startNow) {
+      startPlayer(created);
+    } else {
+      showToast(`Đã thêm "${template.name}" vào danh sách tập hôm nay.`);
+    }
   };
 
   const handleDeleteSession = async (session: WorkoutSession) => {
@@ -379,6 +408,87 @@ export const SessionsPage: React.FC = () => {
           </div>
         </section>
       )}
+
+      {/* Preset Video Routines Quick Launch */}
+      <section style={{ marginBottom: 26 }}>
+        <div className="section-heading" style={{ marginTop: 0 }}>
+          <h2 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <Sparkles size={17} style={{ color: 'var(--accent-primary)' }} />
+            Buổi tập mẫu theo video hướng dẫn
+          </h2>
+        </div>
+        <div className="exercise-grid">
+          {PRESET_ROUTINES.map((tpl) => {
+            const s = calculateSessionSummary(tpl.items, tpl.restBetweenExercises, 0);
+            return (
+              <article
+                key={tpl.id}
+                className="card card-interactive"
+                style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
+              >
+                <div>
+                  <span className="badge badge-neutral" style={{ marginBottom: 8 }}>
+                    {tpl.sourceLabel}
+                  </span>
+                  <h3 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 700, lineHeight: 1.3 }}>
+                    {tpl.name}
+                  </h3>
+                  <p
+                    style={{
+                      margin: '6px 0 0',
+                      fontSize: '0.84rem',
+                      color: 'var(--text-secondary)',
+                      lineHeight: 1.45,
+                    }}
+                  >
+                    {tpl.description}
+                  </p>
+                </div>
+
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: 10,
+                    fontSize: '0.8rem',
+                    color: 'var(--text-muted)',
+                    fontFamily: 'var(--font-mono)',
+                  }}
+                >
+                  <span>{s.totalExercises} bài</span>
+                  <span>•</span>
+                  <span>{s.totalSets} set</span>
+                  <span>•</span>
+                  <strong style={{ color: 'var(--accent-primary)' }}>
+                    {formatDurationVietnamese(s.totalDurationSeconds)}
+                  </strong>
+                </div>
+
+                <div style={{ display: 'flex', gap: 8, marginTop: 'auto', paddingTop: 4 }}>
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    style={{ flex: 1 }}
+                    onClick={() => handleUsePresetRoutine(tpl, true)}
+                  >
+                    <Play size={14} fill="currentColor" />
+                    <span>Vào tập ngay</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => handleUsePresetRoutine(tpl, false)}
+                    title="Thêm vào danh sách buổi tập hôm nay"
+                  >
+                    <Plus size={14} />
+                    <span>Lưu hôm nay</span>
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Today's Sessions */}
       <section>

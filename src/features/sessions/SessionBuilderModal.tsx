@@ -246,7 +246,7 @@ export const SessionBuilderModal: React.FC<SessionBuilderModalProps> = ({
                       onClick={() => seedPresetExercises()}
                     >
                       <Sparkles size={15} />
-                      <span>Nạp 10 bài tập mẫu</span>
+                      <span>Nạp bộ bài tập mẫu</span>
                     </button>
                   </div>
                 ) : filteredExercises.length === 0 ? (

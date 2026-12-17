@@ -10,6 +10,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { PRESET_EXERCISES } from '../../data/presetExercises';
 import { EXERCISE_CATEGORIES, type Exercise, type ExerciseCategory } from '../../types/workout';
 import {
   calculateExerciseDuration,
@@ -135,8 +136,8 @@ export const ExercisesPage: React.FC = () => {
           <Dumbbell size={40} style={{ color: 'var(--accent-primary)' }} />
           <h3>Chưa có bài tập nào</h3>
           <p>
-            Hãy tạo bài tập đầu tiên của riêng bạn hoặc nạp nhanh bộ 10 bài tập tại nhà phổ biến để
-            bắt đầu tập ngay.
+            Hãy tạo bài tập đầu tiên của riêng bạn hoặc nạp nhanh bộ {PRESET_EXERCISES.length} bài
+            tập tại nhà mẫu từ các video hướng dẫn để bắt đầu tập ngay.
           </p>
           <div className="header-actions" style={{ marginTop: 6 }}>
             <button
@@ -145,7 +146,7 @@ export const ExercisesPage: React.FC = () => {
               onClick={() => seedPresetExercises()}
             >
               <Sparkles size={16} />
-              <span>Nạp 10 bài tập mẫu</span>
+              <span>Nạp {PRESET_EXERCISES.length} bài tập mẫu</span>
             </button>
             <button
               type="button"
